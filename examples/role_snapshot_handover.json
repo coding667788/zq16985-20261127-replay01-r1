@@ -1,0 +1,46 @@
+{
+  "case_id": "issued-role-snapshot-is-frozen-at-login",
+  "sources": [
+    {
+      "id": "WS-ROLE",
+      "events": [
+        {
+          "id": "s01-roster",
+          "type": "roster",
+          "station_id": "WS-ROLE",
+          "entries": [
+            {"employee_id": "E-22", "roles": ["cashier"]}
+          ]
+        },
+        {
+          "id": "s02-role-snapshot",
+          "type": "role_snapshot",
+          "roles": {"cashier": ["drawer.open"]}
+        },
+        {
+          "id": "s03-login",
+          "type": "login",
+          "employee_id": "E-22",
+          "station_id": "WS-ROLE",
+          "session_id": "S-22"
+        },
+        {
+          "id": "s04-revoked-snapshot",
+          "type": "role_snapshot",
+          "roles": {"cashier": ["other.permission"]}
+        },
+        {
+          "id": "s05-heartbeat",
+          "type": "heartbeat",
+          "session_id": "S-22"
+        },
+        {
+          "id": "s06-access",
+          "type": "access",
+          "session_id": "S-22",
+          "permission": "drawer.open"
+        }
+      ]
+    }
+  ]
+}

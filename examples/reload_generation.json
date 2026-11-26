@@ -1,0 +1,41 @@
+{
+  "case_id": "workstation-reload-terminates-old-generation-session",
+  "initial_generation": 1,
+  "sources": [
+    {
+      "id": "WS-12",
+      "kind": "station",
+      "station_id": "WS-12",
+      "events": [
+        {
+          "id": "r1-login",
+          "type": "login",
+          "employee_id": "E-04",
+          "session_id": "S-04",
+          "generation": 1,
+          "permissions": ["door.lab"]
+        },
+        {
+          "id": "r3-reload-generation-2",
+          "type": "reload",
+          "station_id": "WS-12",
+          "from_generation": 1,
+          "to_generation": 2
+        }
+      ]
+    },
+    {
+      "id": "desk-2",
+      "kind": "approval",
+      "events": [
+        {
+          "id": "r2-lab-access",
+          "type": "access",
+          "after": ["r1-login"],
+          "session_id": "S-04",
+          "permission": "door.lab"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "two-simultaneous-locks-unlock-only-referenced-lock",
+  "sources": [
+    {
+      "id": "WS-3",
+      "kind": "station",
+      "station_id": "WS-3",
+      "events": [
+        {
+          "id": "w1-login",
+          "type": "login",
+          "employee_id": "E-9",
+          "session_id": "S-9",
+          "station_id": "WS-3",
+          "generation": 1,
+          "permissions": ["safe.open"]
+        }
+      ]
+    },
+    {
+      "id": "console-1",
+      "kind": "approval",
+      "events": [
+        {
+          "id": "k1-lock-employee",
+          "type": "lock",
+          "lock_id": "lock-emp-9",
+          "target_type": "employee",
+          "employee_id": "E-9"
+        },
+        {
+          "id": "k2-lock-station",
+          "type": "lock",
+          "lock_id": "lock-station-3",
+          "target_type": "station",
+          "station_id": "WS-3"
+        },
+        {
+          "id": "u1-unlock-employee",
+          "type": "unlock",
+          "lock_id": "lock-emp-9"
+        },
+        {
+          "id": "z1-safe-access",
+          "type": "access",
+          "session_id": "S-9",
+          "employee_id": "E-9",
+          "station_id": "WS-3",
+          "permission": "safe.open"
+        }
+      ]
+    }
+  ]
+}

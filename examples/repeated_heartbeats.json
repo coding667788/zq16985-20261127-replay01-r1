@@ -1,0 +1,54 @@
+{
+  "case_id": "repeated-heartbeats-and-stale-expiry",
+  "initial_generation": 1,
+  "sources": [
+    {
+      "id": "WS-7",
+      "kind": "station",
+      "station_id": "WS-7",
+      "events": [
+        {
+          "id": "e30-login",
+          "type": "login",
+          "at": "2026-11-27T09:00:01",
+          "employee_id": "E-17",
+          "session_id": "S-17",
+          "generation": 1,
+          "permissions": ["cabinet.open"]
+        },
+        {
+          "id": "e40-heartbeat",
+          "type": "heartbeat",
+          "at": "2026-11-27T09:04:00",
+          "session_id": "S-17"
+        },
+        {
+          "id": "e50-second-heartbeat",
+          "type": "heartbeat",
+          "at": "2026-11-27T09:08:00",
+          "session_id": "S-17"
+        }
+      ]
+    },
+    {
+      "id": "approval-desk",
+      "kind": "approval",
+      "events": [
+        {
+          "id": "e10-expiry-renewal-1",
+          "type": "expiry",
+          "at": "2026-11-27T09:09:00",
+          "session_id": "S-17",
+          "renewal": 1
+        },
+        {
+          "id": "e20-cabinet-access",
+          "type": "access",
+          "at": "2026-11-27T09:09:30",
+          "session_id": "S-17",
+          "permission": "cabinet.open"
+        }
+      ]
+    }
+  ]
+}
